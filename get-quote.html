@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Quote - novamech</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff0000;
+            text-decoration: none;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+            font-family: 'Courier New', monospace;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #e0e0e0;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .nav-link:hover {
+            background: rgba(0, 255, 255, 0.2);
+            color: #00ffff;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.8);
+        }
+
+        /* Dropdown Styles */
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(0, 0, 0, 0.95);
+            min-width: 200px;
+            box-shadow: 0 8px 25px rgba(0, 255, 255, 0.3);
+            border-radius: 8px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #e0e0e0;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(0, 255, 255, 0.1);
+            color: #00ffff;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.8);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 8rem 2rem 4rem;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: #ff0000;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+            font-family: 'Courier New', monospace;
+            text-align: center;
+        }
+
+        .quote-form {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 3rem;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            backdrop-filter: blur(15px);
+            margin-bottom: 3rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #ff0000;
+            text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #e0e0e0;
+            backdrop-filter: blur(10px);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00ffff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #00ffff, #0080ff);
+            color: #000;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 255, 255, 0.3);
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(45deg, #0080ff, #ff00ff);
+            box-shadow: 0 6px 20px rgba(0, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .info-section {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 3rem;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            margin-bottom: 2rem;
+        }
+
+        .info-section h2 {
+            color: #ff0000;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        .info-section p {
+            color: #b0b0b0;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(0, 255, 255, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: #00ffff;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .contact-item h3 {
+            color: #ff0000;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item p {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="laser-scanning-landing.html" class="logo">novamech</a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="laser-scanning-landing.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">About</a>
+                    <div class="dropdown">
+                        <a href="our-company.html" class="dropdown-item">Our Company</a>
+                        <a href="our-team.html" class="dropdown-item">Our Team</a>
+                        <a href="company-history.html" class="dropdown-item">Company History</a>
+                        <a href="certifications.html" class="dropdown-item">Certifications</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Our Services</a>
+                    <div class="dropdown">
+                        <a href="3d-laser-scanning.html" class="dropdown-item">3D Laser Scanning</a>
+                        <a href="#point-cloud" class="dropdown-item">Point Cloud Processing</a>
+                        <a href="#cad-modeling" class="dropdown-item">CAD Modeling</a>
+                        <a href="#quality-control" class="dropdown-item">Quality Control</a>
+                        <a href="#reverse-engineering" class="dropdown-item">Reverse Engineering</a>
+                        <a href="#as-built-documentation" class="dropdown-item">As-Built Documentation</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Contact</a>
+                    <div class="dropdown">
+                        <a href="get-quote.html" class="dropdown-item">Get Quote</a>
+                        <a href="#office-locations" class="dropdown-item">Office Locations</a>
+                        <a href="#support" class="dropdown-item">Technical Support</a>
+                        <a href="#careers" class="dropdown-item">Careers</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">Get Your Free Quote</h1>
+        
+        <div class="quote-form">
+            <form id="quoteForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="company">Company Name *</label>
+                        <input type="text" id="company" name="company" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="industry">Industry</label>
+                        <select id="industry" name="industry">
+                            <option value="">Select Industry</option>
+                            <option value="aerospace">Aerospace</option>
+                            <option value="automotive">Automotive</option>
+                            <option value="manufacturing">Manufacturing</option>
+                            <option value="construction">Construction</option>
+                            <option value="energy">Energy</option>
+                            <option value="infrastructure">Infrastructure</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="service">Service Required *</label>
+                    <select id="service" name="service" required>
+                        <option value="">Select Service</option>
+                        <option value="3d-scanning">3D Laser Scanning</option>
+                        <option value="point-cloud">Point Cloud Processing</option>
+                        <option value="cad-modeling">CAD Modeling</option>
+                        <option value="quality-control">Quality Control</option>
+                        <option value="reverse-engineering">Reverse Engineering</option>
+                        <option value="digital-twin">Digital Twin Creation</option>
+                        <option value="consultation">Technical Consultation</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="projectSize">Project Size</label>
+                    <select id="projectSize" name="projectSize">
+                        <option value="">Select Project Size</option>
+                        <option value="small">Small (< 100 sq ft)</option>
+                        <option value="medium">Medium (100-1000 sq ft)</option>
+                        <option value="large">Large (1000-10000 sq ft)</option>
+                        <option value="xlarge">Extra Large (> 10000 sq ft)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="timeline">Project Timeline</label>
+                    <select id="timeline" name="timeline">
+                        <option value="">Select Timeline</option>
+                        <option value="urgent">Urgent (< 1 week)</option>
+                        <option value="fast">Fast (1-2 weeks)</option>
+                        <option value="standard">Standard (2-4 weeks)</option>
+                        <option value="flexible">Flexible (1+ months)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="projectDescription">Project Description *</label>
+                    <textarea id="projectDescription" name="projectDescription" placeholder="Please describe your project requirements, objectives, and any specific challenges you're facing..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Quote Request</button>
+            </form>
+        </div>
+
+        <div class="info-section">
+            <h2>What Happens Next?</h2>
+            <p><strong>1. Immediate Response:</strong> You'll receive an automated confirmation within minutes of submitting your quote request.</p>
+            <p><strong>2. Expert Review:</strong> Our technical team will review your requirements and prepare a detailed project analysis within 24 hours.</p>
+            <p><strong>3. Custom Quote:</strong> We'll provide a comprehensive quote tailored to your specific needs, including timeline, deliverables, and pricing.</p>
+            <p><strong>4. Consultation:</strong> Schedule a free consultation with our experts to discuss your project in detail and answer any questions.</p>
+            <p><strong>5. Project Kickoff:</strong> Once approved, we'll begin your project with our world-class team and cutting-edge technology.</p>
+        </div>
+
+        <div class="contact-info">
+            <div class="contact-item">
+                <i>📧</i>
+                <h3>Email Us</h3>
+                <p>quotes@novamech.tech</p>
+            </div>
+            <div class="contact-item">
+                <i>📞</i>
+                <h3>Call Us</h3>
+                <p>+1 (555) NOVA-TECH</p>
+            </div>
+            <div class="contact-item">
+                <i>💬</i>
+                <h3>Live Chat</h3>
+                <p>Available 24/7</p>
+            </div>
+            <div class="contact-item">
+                <i>⏰</i>
+                <h3>Response Time</h3>
+                <p>Within 24 hours</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced dropdown functionality
+        const navItems = document.querySelectorAll('.nav-item');
+        
+        // Add hover functionality for desktop
+        navItems.forEach(item => {
+            const dropdown = item.querySelector('.dropdown');
+            if (dropdown) {
+                // Show dropdown on hover
+                item.addEventListener('mouseenter', function() {
+                    dropdown.style.opacity = '1';
+                    dropdown.style.visibility = 'visible';
+                    dropdown.style.transform = 'translateY(0)';
+                });
+                
+                // Hide dropdown when mouse leaves
+                item.addEventListener('mouseleave', function() {
+                    dropdown.style.opacity = '0';
+                    dropdown.style.visibility = 'hidden';
+                    dropdown.style.transform = 'translateY(-10px)';
+                });
+                
+                // Prevent dropdown from closing when clicking inside
+                dropdown.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                });
+            }
+        });
+        
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-item')) {
+                navItems.forEach(item => {
+                    const dropdown = item.querySelector('.dropdown');
+                    if (dropdown) {
+                        dropdown.style.opacity = '0';
+                        dropdown.style.visibility = 'hidden';
+                        dropdown.style.transform = 'translateY(-10px)';
+                    }
+                });
+            }
+        });
+
+        // Mobile dropdown toggle functionality
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                const parentItem = this.closest('.nav-item');
+                const dropdown = parentItem.querySelector('.dropdown');
+                
+                if (dropdown) {
+                    e.preventDefault();
+                    
+                    // Close all other dropdowns
+                    navItems.forEach(item => {
+                        const otherDropdown = item.querySelector('.dropdown');
+                        if (otherDropdown && otherDropdown !== dropdown) {
+                            otherDropdown.style.opacity = '0';
+                            otherDropdown.style.visibility = 'hidden';
+                            otherDropdown.style.transform = 'translateY(-10px)';
+                        }
+                    });
+                    
+                    // Toggle current dropdown
+                    const isVisible = dropdown.style.opacity === '1';
+                    if (isVisible) {
+                        dropdown.style.opacity = '0';
+                        dropdown.style.visibility = 'hidden';
+                        dropdown.style.transform = 'translateY(-10px)';
+                    } else {
+                        dropdown.style.opacity = '1';
+                        dropdown.style.visibility = 'visible';
+                        dropdown.style.transform = 'translateY(0)';
+                    }
+                }
+            });
+        });
+
+        // Form submission handling
+        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your quote request! Our team will contact you within 24 hours with a detailed proposal.');
+        });
+    </script>
+</body>
+</html>
